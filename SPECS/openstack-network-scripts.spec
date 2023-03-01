@@ -19,7 +19,7 @@ Requires:         gawk                       \
 %global upstream_name initscripts
 
 Version:          10.11.1
-Release:          3%{?dist}
+Release:          4%{?dist}
 
 License:          GPLv2
 
@@ -27,9 +27,9 @@ URL:              https://github.com/fedora-sysv/initscripts
 Source:           https://github.com/fedora-sysv/initscripts/archive/%{version}.tar.gz#/%{upstream_name}-%{version}.tar.gz
 # network-scripts-openvswitch was removed in openvswitch2.17 for RHEL/CS9
 %if 0%{?rhel} > 8
-%global ovs_version 2.17
-Source1: https://raw.githubusercontent.com/openvswitch/ovs/branch-2.17/rhel/etc_sysconfig_network-scripts_ifup-ovs
-Source2: https://raw.githubusercontent.com/openvswitch/ovs/branch-2.17/rhel/etc_sysconfig_network-scripts_ifdown-ovs
+%global ovs_version 3.1
+Source1: https://raw.githubusercontent.com/openvswitch/ovs/branch-3.1/rhel/etc_sysconfig_network-scripts_ifup-ovs
+Source2: https://raw.githubusercontent.com/openvswitch/ovs/branch-3.1/rhel/etc_sysconfig_network-scripts_ifdown-ovs
 %endif
 
 BuildRequires:    filesystem          >= 3
@@ -130,6 +130,7 @@ License: ASL 2.0
 Requires: network-scripts
 Provides: network-scripts-openvswitch%{ovs_version}
 Obsoletes: network-scripts-openvswitch%{ovs_version}
+Obsoletes: network-scripts-openvswitch2.17
 
 %description openvswitch%{ovs_version}
 This provides the ifup and ifdown scripts for use with the legacy network
@@ -238,6 +239,9 @@ fi
 # =============================================================================
 
 %changelog
+* Wed Mar 01 2023 Alfredo Moralejo <amoralej@redhat.com> - 10.11.1-4
+- Update network-scripts-openvswitch to 3.1
+
 * Thu Jan 19 2023 Alfredo Moralejo <amoralej@redhat.com> - 10.11.1-3
 - Obsolete network-scripts-openvswitch2.17 to fix upgrade path from el8
 
